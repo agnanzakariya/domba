@@ -1,0 +1,2985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SheepMarket - Premium Sheep Marketplace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        /* Modern CSS Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            color: #111827;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Container System */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header - Responsive */
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: #059669;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-desktop {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            color: #6b7280;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+        .nav-link:hover {
+            color: #059669;
+            background: #f0fdf4;
+        }
+
+        .btn {
+            background: #059669;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background: #047857;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #059669;
+            border: 2px solid #059669;
+        }
+
+        .btn-outline:hover {
+            background: #059669;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #6b7280;
+            cursor: pointer;
+        }
+
+        .nav-mobile {
+            display: none;
+            background: #ffffff;
+            border-top: 1px solid #e5e7eb;
+            padding: 20px;
+        }
+
+        .nav-mobile.show {
+            display: block;
+        }
+
+        .mobile-link {
+            display: block;
+            padding: 12px 0;
+            color: #6b7280;
+            text-decoration: none;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        /* AI Search Overlay */
+        .search-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .search-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .search-header {
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .search-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .search-close:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .search-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 24px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .search-title {
+            color: white;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .search-subtitle {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 18px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .search-input-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 32px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 20px 60px 20px 24px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            color: white;
+            font-size: 18px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #059669;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.3);
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .search-button {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #059669;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .search-button:hover {
+            background: #047857;
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .search-suggestions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            width: 100%;
+            margin-bottom: 32px;
+        }
+
+        .suggestion-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .suggestion-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #059669;
+            transform: translateY(-2px);
+        }
+
+        .suggestion-icon {
+            color: #059669;
+            font-size: 20px;
+        }
+
+        .suggestion-text {
+            color: white;
+            font-weight: 500;
+        }
+
+        .search-results {
+            width: 100%;
+            max-width: 800px;
+            margin-top: 32px;
+        }
+
+        .search-results-header {
+            color: white;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid #059669;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .search-result-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .search-result-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .result-title {
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .result-price {
+            color: #059669;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .result-details {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 12px;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .result-description {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.5;
+        }
+
+        /* Main Content Areas */
+        .hero {
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 24px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #6b7280;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Card System */
+        .card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: all 0.2s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Auth Forms */
+        .auth-container {
+            max-width: 400px;
+            margin: 40px auto;
+            padding: 40px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #059669;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+        }
+
+        .form-input:disabled {
+            background-color: #f9fafb;
+            color: #6b7280;
+            cursor: not-allowed;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+        }
+
+        /* OAuth Provider Buttons */
+        .oauth-providers {
+            margin-bottom: 32px;
+        }
+
+        .provider-button {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+            text-decoration: none;
+            color: #374151;
+        }
+
+        .provider-button:hover {
+            border-color: #d1d5db;
+            background: #f9fafb;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .provider-button.google {
+            border-color: #ea4335;
+            color: #ea4335;
+        }
+
+        .provider-button.google:hover {
+            background: #fef2f2;
+            border-color: #dc2626;
+        }
+
+        .provider-button.microsoft {
+            border-color: #0078d4;
+            color: #0078d4;
+        }
+
+        .provider-button.microsoft:hover {
+            background: #f0f9ff;
+            border-color: #0369a1;
+        }
+
+        .provider-button.yahoo {
+            border-color: #720e9e;
+            color: #720e9e;
+        }
+
+        .provider-button.yahoo:hover {
+            background: #faf5ff;
+            border-color: #581c87;
+        }
+
+        .provider-icon {
+            width: 20px;
+            height: 20px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .google-icon {
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyLjU2IDEyLjI1YzAtLjc4LS4wNy0xLjUzLS4yLTIuMjVIMTJ2NC4yNmg1Ljk1Yy0uMjYgMS4zNy0xLjA0IDIuNTMtMi4yMSAzLjMxdjIuNzNoMy41N2MuMDgtLjA5IDMuNjktMi43IDMuNjktNy4yOXoiIGZpbGw9IiM0Mjg1RjQiLz4KPC9zdmc+');
+        }
+
+        .microsoft-icon {
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjgiIGhlaWdodD0iOCIgZmlsbD0iI0YyNTAyMiIvPgo8L3N2Zz4=');
+        }
+
+        .yahoo-icon {
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTAiIGZpbGw9IiM3MjBlOWUiLz4KPC9zdmc+');
+        }
+
+        .divider {
+            position: relative;
+            margin: 24px 0;
+            text-align: center;
+            color: #6b7280;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e5e7eb;
+        }
+
+        .divider span {
+            background: white;
+            padding: 0 16px;
+        }
+
+        /* Product Grid */
+        .products-section {
+            padding: 60px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            height: 250px;
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: #059669;
+        }
+
+        .product-info {
+            padding: 24px;
+        }
+
+        .product-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: #059669;
+            margin-bottom: 12px;
+        }
+
+        .product-description {
+            color: #6b7280;
+            margin-bottom: 16px;
+        }
+
+        .product-seller {
+            font-size: 14px;
+            color: #9ca3af;
+        }
+
+        .product-location {
+            font-size: 14px;
+            color: #059669;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 8px;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 32px;
+            padding: 40px 0;
+            min-height: 70vh;
+        }
+
+        .sidebar {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 8px;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: #6b7280;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: #059669;
+            color: white;
+        }
+
+        .dashboard-content {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 32px;
+            border: 1px solid #e5e7eb;
+        }
+
+        /* Enhanced Profile Settings Styles */
+        .profile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .profile-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .profile-section {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.2s ease;
+        }
+
+        .profile-section.editing {
+            border-color: #059669;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .field-group {
+            margin-bottom: 20px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #6b7280;
+            margin-bottom: 6px;
+        }
+
+        .field-display {
+            font-size: 16px;
+            font-weight: 500;
+            color: #111827;
+            padding: 8px 0;
+            border-bottom: 1px dashed transparent;
+            transition: all 0.2s ease;
+        }
+
+        .field-display.editable {
+            cursor: pointer;
+            border-bottom-color: #e5e7eb;
+        }
+
+        .field-display.editable:hover {
+            border-bottom-color: #059669;
+            color: #059669;
+        }
+
+        .field-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.2s ease;
+            background: white;
+        }
+
+        .field-input:focus {
+            outline: none;
+            border-color: #059669;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+        }
+
+        .field-error {
+            color: #dc2626;
+            font-size: 14px;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .readonly-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #f3f4f6;
+            color: #6b7280;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .save-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .password-section {
+            grid-column: 1 / -1;
+            background: #fefefe;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .password-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+        }
+
+        .password-strength {
+            margin-top: 8px;
+        }
+
+        .strength-bar {
+            height: 4px;
+            background: #e5e7eb;
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 4px;
+        }
+
+        .strength-fill {
+            height: 100%;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .strength-weak {
+            background: #dc2626;
+            width: 33%;
+        }
+
+        .strength-medium {
+            background: #f59e0b;
+            width: 66%;
+        }
+
+        .strength-strong {
+            background: #10b981;
+            width: 100%;
+        }
+
+        .strength-text {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        /* Alerts and Notifications */
+        .alert {
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .alert-success {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #065f46;
+        }
+
+        .alert-warning {
+            background: #fffbeb;
+            border: 1px solid #fed7aa;
+            color: #92400e;
+        }
+
+        .alert-error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+        }
+
+        .alert-info {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e40af;
+        }
+
+        /* Footer */
+        footer {
+            background: #f9fafb;
+            border-top: 1px solid #e5e7eb;
+            padding: 60px 0 40px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .footer-section a {
+            display: block;
+            color: #6b7280;
+            text-decoration: none;
+            margin-bottom: 8px;
+            transition: color 0.2s ease;
+        }
+
+        .footer-section a:hover {
+            color: #059669;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #e5e7eb;
+            padding-top: 20px;
+            text-align: center;
+            color: #6b7280;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1023px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                order: 2;
+            }
+
+            .search-suggestions {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .password-form {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .nav-desktop {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .container {
+                padding: 0 16px;
+            }
+
+            .auth-container {
+                margin: 20px auto;
+                padding: 24px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .search-title {
+                font-size: 28px;
+            }
+
+            .search-subtitle {
+                font-size: 16px;
+            }
+
+            .search-input {
+                font-size: 16px;
+                padding: 16px 50px 16px 20px;
+            }
+
+            .search-container {
+                padding: 20px 16px;
+            }
+
+            .profile-actions {
+                flex-direction: column;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .save-actions {
+                flex-direction: column;
+            }
+        }
+
+        /* Hidden utility class */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Contact Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        /* Product Form */
+        .product-form {
+            display: grid;
+            gap: 24px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 767px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Search Overlay -->
+    <div id="search-overlay" class="search-overlay">
+        <div class="search-header">
+            <div style="color: white; font-size: 20px; font-weight: 600;">AI Sheep Search</div>
+            <button class="search-close" onclick="closeSearch()">
+                <span class="material-icons">close</span>
+            </button>
+        </div>
+        
+        <div class="search-container">
+            <h2 class="search-title">Find Your Perfect Sheep</h2>
+            <p class="search-subtitle">Use natural language to describe what you're looking for</p>
+            
+            <div class="search-input-container">
+                <input type="text" id="ai-search-input" class="search-input" 
+                       placeholder="e.g., 'I need a young breeding ram under $500' or 'Show me healthy lambs for meat production'"
+                       onkeypress="handleSearchKeyPress(event)">
+                <button class="search-button" onclick="performAISearch()">
+                    <span class="material-icons">search</span>
+                </button>
+            </div>
+
+            <div class="search-suggestions">
+                <div class="suggestion-item" onclick="searchSuggestion('breeding ewes under 2 years old')">
+                    <span class="material-icons suggestion-icon">female</span>
+                    <span class="suggestion-text">Young breeding ewes</span>
+                </div>
+                <div class="suggestion-item" onclick="searchSuggestion('rams for improving genetics')">
+                    <span class="material-icons suggestion-icon">male</span>
+                    <span class="suggestion-text">Quality breeding rams</span>
+                </div>
+                <div class="suggestion-item" onclick="searchSuggestion('healthy lambs under $200')">
+                    <span class="material-icons suggestion-icon">child_care</span>
+                    <span class="suggestion-text">Affordable young lambs</span>
+                </div>
+                <div class="suggestion-item" onclick="searchSuggestion('merino sheep with excellent wool')">
+                    <span class="material-icons suggestion-icon">spa</span>
+                    <span class="suggestion-text">Premium wool producers</span>
+                </div>
+                <div class="suggestion-item" onclick="searchSuggestion('sheep from experienced farms')">
+                    <span class="material-icons suggestion-icon">verified</span>
+                    <span class="suggestion-text">Trusted sellers only</span>
+                </div>
+                <div class="suggestion-item" onclick="searchSuggestion('show me all available sheep')">
+                    <span class="material-icons suggestion-icon">view_list</span>
+                    <span class="suggestion-text">Browse all listings</span>
+                </div>
+            </div>
+
+            <div id="search-results" class="search-results hidden">
+                <div class="search-results-header">
+                    <span id="results-text">Search Results</span>
+                    <div class="loading-spinner" id="loading-spinner"></div>
+                </div>
+                <div id="results-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <a href="#" class="logo" onclick="showPage('home')">
+                    <span class="material-icons">pets</span>
+                    SheepMarket
+                </a>
+                
+                <nav class="nav-desktop">
+                    <a href="#" class="nav-link" onclick="showPage('home')">Marketplace</a>
+                    <a href="#" class="nav-link" onclick="showPage('about')">About</a>
+                    <a href="#" class="nav-link" onclick="showPage('contact')">Contact</a>
+                    <div id="auth-buttons">
+                        <a href="#" class="btn-outline btn" onclick="showPage('login')">Login</a>
+                        <a href="#" class="btn" onclick="showPage('register')">Get Started</a>
+                    </div>
+                    <div id="user-menu" class="hidden">
+                        <span id="user-name"></span>
+                        <button class="btn" onclick="logout()">Logout</button>
+                    </div>
+                </nav>
+
+                <button class="mobile-toggle" onclick="toggleMobileNav()">
+                    <span class="material-icons">menu</span>
+                </button>
+            </div>
+
+            <nav class="nav-mobile" id="mobile-nav">
+                <a href="#" class="mobile-link" onclick="showPage('home')">Marketplace</a>
+                <a href="#" class="mobile-link" onclick="showPage('about')">About</a>
+                <a href="#" class="mobile-link" onclick="showPage('contact')">Contact</a>
+                <div id="mobile-auth-buttons">
+                    <a href="#" class="mobile-link" onclick="showPage('login')">Login</a>
+                    <a href="#" class="mobile-link" onclick="showPage('register')">Register</a>
+                </div>
+                <div id="mobile-user-menu" class="hidden">
+                    <span id="mobile-user-name" class="mobile-link"></span>
+                    <a href="#" class="mobile-link" onclick="logout()">Logout</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Page -->
+        <div id="page-home" class="page">
+            <section class="hero">
+                <div class="container">
+                    <h1>Premium Sheep Marketplace</h1>
+                    <p>Connect with trusted sheep farmers and find the perfect livestock for your needs. Quality breeding, competitive prices, direct from farm to you.</p>
+                    <div class="hero-buttons">
+                        <button class="btn" onclick="showPage('register')">
+                            <span class="material-icons">store</span>
+                            Start Selling
+                        </button>
+                        <button class="btn-outline btn" onclick="openSearch()">
+                            <span class="material-icons">search</span>
+                            Browse Sheep
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="products-section" id="products-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Featured Sheep</h2>
+                        <p>Premium quality sheep from verified sellers</p>
+                        <button class="btn" onclick="openSearch()" style="margin-top: 16px;">
+                            <span class="material-icons">search</span>
+                            Smart Search
+                        </button>
+                    </div>
+
+                    <div class="product-grid" id="product-grid">
+                        <!-- Products will be dynamically loaded here -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Register Page -->
+        <div id="page-register" class="page hidden">
+            <div class="container">
+                <div class="auth-container">
+                    <h2 style="text-align: center; margin-bottom: 32px;">Create Account</h2>
+                    
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label>Account Type</label>
+                            <select id="account-type" class="form-select" required>
+                                <option value="">Select account type</option>
+                                <option value="seller">Seller (I want to sell sheep)</option>
+                                <option value="buyer">Buyer (I want to buy sheep)</option>
+                            </select>
+                        </div>
+
+                        <div class="oauth-providers">
+                            <button type="button" class="provider-button google" onclick="handleOAuthLogin('google')">
+                                <div class="provider-icon google-icon"></div>
+                                Continue with Google
+                            </button>
+                            <button type="button" class="provider-button microsoft" onclick="handleOAuthLogin('microsoft')">
+                                <div class="provider-icon microsoft-icon"></div>
+                                Continue with Microsoft
+                            </button>
+                            <button type="button" class="provider-button yahoo" onclick="handleOAuthLogin('yahoo')">
+                                <div class="provider-icon yahoo-icon"></div>
+                                Continue with Yahoo
+                            </button>
+                        </div>
+
+                        <div class="divider">
+                            <span>or continue with email</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="email" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="password" class="form-input" required>
+                        </div>
+
+                        <button type="submit" class="btn" style="width: 100%;">
+                            <span class="material-icons">person_add</span>
+                            Create Account
+                        </button>
+                    </form>
+
+                    <p style="text-align: center; margin-top: 24px;">
+                        Already have an account? 
+                        <a href="#" style="color: #059669;" onclick="showPage('login')">Login here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Page -->
+        <div id="page-login" class="page hidden">
+            <div class="container">
+                <div class="auth-container">
+                    <h2 style="text-align: center; margin-bottom: 32px;">Login</h2>
+                    
+                    <div class="oauth-providers">
+                        <button type="button" class="provider-button google" onclick="handleOAuthLogin('google')">
+                            <div class="provider-icon google-icon"></div>
+                            Continue with Google
+                        </button>
+                        <button type="button" class="provider-button microsoft" onclick="handleOAuthLogin('microsoft')">
+                            <div class="provider-icon microsoft-icon"></div>
+                            Continue with Microsoft
+                        </button>
+                        <button type="button" class="provider-button yahoo" onclick="handleOAuthLogin('yahoo')">
+                            <div class="provider-icon yahoo-icon"></div>
+                            Continue with Yahoo
+                        </button>
+                    </div>
+
+                    <div class="divider">
+                        <span>or continue with email</span>
+                    </div>
+                    
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="login-email" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="login-password" class="form-input" required>
+                        </div>
+
+                        <button type="submit" class="btn" style="width: 100%;">
+                            <span class="material-icons">login</span>
+                            Login
+                        </button>
+                    </form>
+
+                    <p style="text-align: center; margin-top: 24px;">
+                        Don't have an account? 
+                        <a href="#" style="color: #059669;" onclick="showPage('register')">Register here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Email Verification Page -->
+        <div id="page-verify" class="page hidden">
+            <div class="container">
+                <div class="auth-container">
+                    <div style="text-align: center;">
+                        <span class="material-icons" style="font-size: 64px; color: #059669;">mark_email_unread</span>
+                        <h2 style="margin: 24px 0;">Verify Your Email</h2>
+                        <p style="color: #6b7280; margin-bottom: 32px;">
+                            We've sent a verification email to <strong id="verification-email"></strong>. 
+                            Please check your inbox and click the verification link.
+                        </p>
+                        <button class="btn" onclick="simulateEmailVerification()">
+                            <span class="material-icons">check_circle</span>
+                            Simulate Verification
+                        </button>
+                        <p style="margin-top: 16px; font-size: 14px; color: #6b7280;">
+                            (This is a demo - click the button above to simulate email verification)
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="page-dashboard" class="page hidden">
+            <div class="container">
+                <div class="dashboard">
+                    <aside class="sidebar">
+                        <ul class="sidebar-nav">
+                            <li><a href="#" class="active" onclick="showDashboardSection('overview')">
+                                <span class="material-icons">dashboard</span>
+                                Overview
+                            </a></li>
+                            <li><a href="#" onclick="showDashboardSection('products')">
+                                <span class="material-icons">inventory</span>
+                                My Products
+                            </a></li>
+                            <li><a href="#" onclick="showDashboardSection('add-product')">
+                                <span class="material-icons">add_circle</span>
+                                Add Product
+                            </a></li>
+                            <li><a href="#" onclick="showDashboardSection('orders')">
+                                <span class="material-icons">shopping_cart</span>
+                                Orders
+                            </a></li>
+                            <li><a href="#" onclick="showDashboardSection('profile')">
+                                <span class="material-icons">person</span>
+                                Profile Settings
+                            </a></li>
+                        </ul>
+                    </aside>
+
+                    <div class="dashboard-content">
+                        <div id="dashboard-overview" class="dashboard-section">
+                            <h2>Dashboard Overview</h2>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; margin: 32px 0;">
+                                <div class="card">
+                                    <h3 style="margin-bottom: 16px;">Total Products</h3>
+                                    <div style="font-size: 36px; font-weight: 700; color: #059669;" id="total-products">0</div>
+                                </div>
+                                <div class="card">
+                                    <h3 style="margin-bottom: 16px;">Total Orders</h3>
+                                    <div style="font-size: 36px; font-weight: 700; color: #059669;">0</div>
+                                </div>
+                                <div class="card">
+                                    <h3 style="margin-bottom: 16px;">Revenue</h3>
+                                    <div style="font-size: 36px; font-weight: 700; color: #059669;">$0</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="dashboard-products" class="dashboard-section hidden">
+                            <h2>My Products</h2>
+                            <div id="seller-products" class="product-grid" style="margin-top: 32px;">
+                                <!-- Seller's products will be displayed here -->
+                            </div>
+                        </div>
+
+                        <div id="dashboard-add-product" class="dashboard-section hidden">
+                            <h2>Add New Product</h2>
+                            <form id="add-product-form" class="product-form" style="margin-top: 32px;">
+                                <div class="form-group">
+                                    <label>Product Name</label>
+                                    <input type="text" id="product-name" class="form-input" required>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Price ($)</label>
+                                        <input type="number" id="product-price" class="form-input" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Age (months)</label>
+                                        <input type="number" id="product-age" class="form-input" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Breed</label>
+                                        <select id="product-breed" class="form-select" required>
+                                            <option value="">Select breed</option>
+                                            <option value="merino">Merino</option>
+                                            <option value="suffolk">Suffolk</option>
+                                            <option value="dorset">Dorset</option>
+                                            <option value="hampshire">Hampshire</option>
+                                            <option value="romney">Romney</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Gender</label>
+                                        <select id="product-gender" class="form-select" required>
+                                            <option value="">Select gender</option>
+                                            <option value="male">Male</option>
+                                            <option value="female">Female</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Location</label>
+                                    <input type="text" id="product-location" class="form-input" required 
+                                           placeholder="e.g., Texas, USA or Manchester, UK">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <textarea id="product-description" class="form-input" rows="4" required></textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Health Status</label>
+                                    <select id="product-health" class="form-select" required>
+                                        <option value="">Select health status</option>
+                                        <option value="excellent">Excellent</option>
+                                        <option value="good">Good</option>
+                                        <option value="fair">Fair</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="btn">
+                                    <span class="material-icons">add</span>
+                                    Add Product
+                                </button>
+                            </form>
+                        </div>
+
+                        <div id="dashboard-orders" class="dashboard-section hidden">
+                            <h2>Orders</h2>
+                            <p style="margin-top: 32px; color: #6b7280;">No orders yet.</p>
+                        </div>
+
+                        <!-- Enhanced Profile Settings Section -->
+                        <div id="dashboard-profile" class="dashboard-section hidden">
+                            <div class="profile-header">
+                                <h2 class="profile-title">Profile Settings</h2>
+                                <div class="profile-actions">
+                                    <button id="edit-profile-btn" class="btn" onclick="toggleProfileEdit()">
+                                        <span class="material-icons">edit</span>
+                                        Edit Profile
+                                    </button>
+                                    <button id="cancel-profile-btn" class="btn-secondary btn hidden" onclick="cancelProfileEdit()">
+                                        <span class="material-icons">cancel</span>
+                                        Cancel
+                                    </button>
+                                    <button id="save-profile-btn" class="btn hidden" onclick="saveProfile()">
+                                        <span class="material-icons">save</span>
+                                        Save Changes
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="profile-grid">
+                                <!-- Account Information Section -->
+                                <div id="account-info-section" class="profile-section">
+                                    <h3 class="section-title">
+                                        <span class="material-icons">account_circle</span>
+                                        Account Information
+                                    </h3>
+                                    
+                                    <div class="field-group">
+                                        <label class="field-label">Full Name</label>
+                                        <div id="display-name" class="field-display editable" onclick="focusField('edit-name')">
+                                            <span id="profile-name-text"></span>
+                                        </div>
+                                        <input type="text" id="edit-name" class="field-input hidden" 
+                                               placeholder="Enter your full name" maxlength="50">
+                                        <div id="name-error" class="field-error hidden">
+                                            <span class="material-icons" style="font-size: 14px;">error</span>
+                                            <span></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="field-group">
+                                        <label class="field-label">Email Address</label>
+                                        <div class="field-display">
+                                            <span id="profile-email-text"></span>
+                                            <span class="readonly-badge">
+                                                <span class="material-icons" style="font-size: 12px;">lock</span>
+                                                Read-only
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div class="field-group">
+                                        <label class="field-label">Account Type</label>
+                                        <div class="field-display">
+                                            <span id="profile-type-text"></span>
+                                            <span class="readonly-badge">
+                                                <span class="material-icons" style="font-size: 12px;">lock</span>
+                                                Read-only
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Contact Information Section -->
+                                <div id="contact-info-section" class="profile-section">
+                                    <h3 class="section-title">
+                                        <span class="material-icons">contact_phone</span>
+                                        Contact Information
+                                    </h3>
+                                    
+                                    <div class="field-group">
+                                        <label class="field-label">Phone Number</label>
+                                        <div id="display-phone" class="field-display editable" onclick="focusField('edit-phone')">
+                                            <span id="profile-phone-text"></span>
+                                        </div>
+                                        <input type="tel" id="edit-phone" class="field-input hidden" 
+                                               placeholder="Enter your phone number">
+                                        <div id="phone-error" class="field-error hidden">
+                                            <span class="material-icons" style="font-size: 14px;">error</span>
+                                            <span></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="field-group">
+                                        <label class="field-label">Business Address</label>
+                                        <div id="display-address" class="field-display editable" onclick="focusField('edit-address')">
+                                            <span id="profile-address-text"></span>
+                                        </div>
+                                        <textarea id="edit-address" class="field-input hidden" rows="3" 
+                                                placeholder="Enter your business address"></textarea>
+                                        <div id="address-error" class="field-error hidden">
+                                            <span class="material-icons" style="font-size: 14px;">error</span>
+                                            <span></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="field-group">
+                                        <label class="field-label">Website</label>
+                                        <div id="display-website" class="field-display editable" onclick="focusField('edit-website')">
+                                            <span id="profile-website-text"></span>
+                                        </div>
+                                        <input type="url" id="edit-website" class="field-input hidden" 
+                                               placeholder="https://yourwebsite.com">
+                                        <div id="website-error" class="field-error hidden">
+                                            <span class="material-icons" style="font-size: 14px;">error</span>
+                                            <span></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Password Change Section -->
+                                <div id="password-section" class="password-section hidden">
+                                    <h3 class="section-title">
+                                        <span class="material-icons">security</span>
+                                        Change Password
+                                    </h3>
+                                    
+                                    <form id="password-change-form" class="password-form">
+                                        <div class="form-group">
+                                            <label class="field-label">Current Password</label>
+                                            <input type="password" id="current-password" class="field-input" 
+                                                   placeholder="Enter current password">
+                                            <div id="current-password-error" class="field-error hidden">
+                                                <span class="material-icons" style="font-size: 14px;">error</span>
+                                                <span></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="field-label">New Password</label>
+                                            <input type="password" id="new-password" class="field-input" 
+                                                   placeholder="Enter new password" onkeyup="checkPasswordStrength()">
+                                            <div class="password-strength">
+                                                <div class="strength-bar">
+                                                    <div id="strength-fill" class="strength-fill"></div>
+                                                </div>
+                                                <div id="strength-text" class="strength-text">Password strength</div>
+                                            </div>
+                                            <div id="new-password-error" class="field-error hidden">
+                                                <span class="material-icons" style="font-size: 14px;">error</span>
+                                                <span></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="field-label">Confirm New Password</label>
+                                            <input type="password" id="confirm-password" class="field-input" 
+                                                   placeholder="Confirm new password">
+                                            <div id="confirm-password-error" class="field-error hidden">
+                                                <span class="material-icons" style="font-size: 14px;">error</span>
+                                                <span></span>
+                                            </div>
+                                        </div>
+                                    </form>
+
+                                    <div class="save-actions">
+                                        <button type="button" class="btn-secondary btn" onclick="cancelPasswordChange()">
+                                            <span class="material-icons">cancel</span>
+                                            Cancel
+                                        </button>
+                                        <button type="button" class="btn" onclick="changePassword()">
+                                            <span class="material-icons">save</span>
+                                            Change Password
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Additional actions -->
+                            <div class="save-actions" id="profile-save-actions">
+                                <button type="button" class="btn-outline btn" onclick="showPasswordSection()">
+                                    <span class="material-icons">lock</span>
+                                    Change Password
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Contact Modal -->
+    <div id="contact-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Contact Seller</h3>
+                <button class="modal-close" onclick="closeContactModal()">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <div id="contact-content">
+                <div id="contact-auth-required">
+                    <div class="alert alert-warning">
+                        <span class="material-icons">warning</span>
+                        You need to create an account to contact sellers.
+                    </div>
+                    <button class="btn" onclick="closeContactModal(); showPage('register');" style="width: 100%;">
+                        <span class="material-icons">person_add</span>
+                        Create Account
+                    </button>
+                </div>
+                <div id="contact-form-container" class="hidden">
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea id="contact-message" class="form-input" rows="4" 
+                                placeholder="Hi, I'm interested in your sheep..."></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">
+                            <span class="material-icons">send</span>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>SheepMarket</h4>
+                    <p style="color: #6b7280; margin-bottom: 16px;">
+                        Connecting sheep farmers with buyers worldwide. Quality livestock, trusted sellers.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4>For Sellers</h4>
+                    <a href="#">Seller Dashboard</a>
+                    <a href="#">Seller Guidelines</a>
+                    <a href="#">Fee Structure</a>
+                    <a href="#">Success Stories</a>
+                </div>
+                <div class="footer-section">
+                    <h4>For Buyers</h4>
+                    <a href="#">Browse Sheep</a>
+                    <a href="#">Buyer Protection</a>
+                    <a href="#">Shipping Info</a>
+                    <a href="#">How It Works</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Safety Guidelines</a>
+                    <a href="#">Report Issue</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 SheepMarket. All rights reserved. Premium sheep marketplace.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Application State
+        let currentUser = null;
+        let currentPage = 'home';
+        let products = [];
+        let selectedProduct = null;
+        let isEditingProfile = false;
+        let originalProfileData = {};
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthState();
+            loadSampleProducts();
+            initializeEventListeners();
+        });
+
+        // Event Listeners
+        function initializeEventListeners() {
+            // Register form
+            document.getElementById('register-form').addEventListener('submit', handleRegister);
+
+            // Login form
+            document.getElementById('login-form').addEventListener('submit', handleLogin);
+
+            // Add product form
+            document.getElementById('add-product-form').addEventListener('submit', handleAddProduct);
+
+            // Contact form
+            document.getElementById('contact-form').addEventListener('submit', handleContactSubmit);
+
+            // Profile form event listeners
+            setupProfileEventListeners();
+        }
+
+        function setupProfileEventListeners() {
+            // Enter key support for editable fields
+            const editableInputs = ['edit-name', 'edit-phone', 'edit-address', 'edit-website'];
+            editableInputs.forEach(inputId => {
+                const input = document.getElementById(inputId);
+                if (input) {
+                    input.addEventListener('keypress', function(e) {
+                        if (e.key === 'Enter' && input.tagName !== 'TEXTAREA') {
+                            input.blur();
+                        }
+                    });
+                    
+                    input.addEventListener('blur', function() {
+                        if (isEditingProfile) {
+                            validateField(inputId);
+                        }
+                    });
+                }
+            });
+
+            // Real-time validation for inputs
+            document.getElementById('edit-name').addEventListener('input', () => clearFieldError('name'));
+            document.getElementById('edit-phone').addEventListener('input', () => clearFieldError('phone'));
+            document.getElementById('edit-address').addEventListener('input', () => clearFieldError('address'));
+            document.getElementById('edit-website').addEventListener('input', () => clearFieldError('website'));
+        }
+
+        // Profile Management Functions
+        function toggleProfileEdit() {
+            if (isEditingProfile) {
+                saveProfile();
+            } else {
+                startProfileEdit();
+            }
+        }
+
+        function startProfileEdit() {
+            isEditingProfile = true;
+            
+            // Store original data for cancel functionality
+            originalProfileData = {
+                name: currentUser.name || '',
+                phone: currentUser.phone || '',
+                address: currentUser.address || '',
+                website: currentUser.website || ''
+            };
+
+            // Update UI to edit mode
+            document.getElementById('edit-profile-btn').classList.add('hidden');
+            document.getElementById('cancel-profile-btn').classList.remove('hidden');
+            document.getElementById('save-profile-btn').classList.remove('hidden');
+
+            // Add editing class to sections
+            document.getElementById('account-info-section').classList.add('editing');
+            document.getElementById('contact-info-section').classList.add('editing');
+
+            // Switch to input fields
+            switchToEditMode('name', currentUser.name || '');
+            switchToEditMode('phone', currentUser.phone || 'Not provided');
+            switchToEditMode('address', currentUser.address || 'Not provided');
+            switchToEditMode('website', currentUser.website || 'Not provided');
+        }
+
+        function switchToEditMode(fieldName, currentValue) {
+            const displayElement = document.getElementById(`display-${fieldName}`);
+            const inputElement = document.getElementById(`edit-${fieldName}`);
+            
+            if (displayElement && inputElement) {
+                displayElement.classList.add('hidden');
+                inputElement.classList.remove('hidden');
+                inputElement.value = currentValue === 'Not provided' ? '' : currentValue;
+                
+                // Focus the first field
+                if (fieldName === 'name') {
+                    inputElement.focus();
+                    inputElement.select();
+                }
+            }
+        }
+
+        function cancelProfileEdit() {
+            isEditingProfile = false;
+            
+            // Reset UI
+            document.getElementById('edit-profile-btn').classList.remove('hidden');
+            document.getElementById('cancel-profile-btn').classList.add('hidden');
+            document.getElementById('save-profile-btn').classList.add('hidden');
+
+            // Remove editing class
+            document.getElementById('account-info-section').classList.remove('editing');
+            document.getElementById('contact-info-section').classList.remove('editing');
+
+            // Restore original values and switch back to display mode
+            Object.keys(originalProfileData).forEach(fieldName => {
+                const inputElement = document.getElementById(`edit-${fieldName}`);
+                const displayElement = document.getElementById(`display-${fieldName}`);
+                
+                if (inputElement && displayElement) {
+                    inputElement.classList.add('hidden');
+                    displayElement.classList.remove('hidden');
+                    clearFieldError(fieldName);
+                }
+            });
+
+            // Hide password section if shown
+            document.getElementById('password-section').classList.add('hidden');
+        }
+
+        function focusField(inputId) {
+            if (isEditingProfile) {
+                const input = document.getElementById(inputId);
+                if (input) {
+                    input.focus();
+                    input.select();
+                }
+            }
+        }
+
+        function validateField(inputId) {
+            const fieldName = inputId.replace('edit-', '');
+            const input = document.getElementById(inputId);
+            const value = input.value.trim();
+            let isValid = true;
+            let errorMessage = '';
+
+            switch (fieldName) {
+                case 'name':
+                    if (!value) {
+                        errorMessage = 'Name is required';
+                        isValid = false;
+                    } else if (value.length < 2) {
+                        errorMessage = 'Name must be at least 2 characters';
+                        isValid = false;
+                    } else if (value.length > 50) {
+                        errorMessage = 'Name must be less than 50 characters';
+                        isValid = false;
+                    }
+                    break;
+                
+                case 'phone':
+                    if (value && !isValidPhone(value)) {
+                        errorMessage = 'Please enter a valid phone number';
+                        isValid = false;
+                    }
+                    break;
+                
+                case 'address':
+                    if (value && value.length > 200) {
+                        errorMessage = 'Address must be less than 200 characters';
+                        isValid = false;
+                    }
+                    break;
+                
+                case 'website':
+                    if (value && !isValidUrl(value)) {
+                        errorMessage = 'Please enter a valid website URL';
+                        isValid = false;
+                    }
+                    break;
+            }
+
+            if (!isValid) {
+                showFieldError(fieldName, errorMessage);
+                input.classList.add('error');
+            } else {
+                clearFieldError(fieldName);
+                input.classList.remove('error');
+            }
+
+            return isValid;
+        }
+
+        function showFieldError(fieldName, message) {
+            const errorElement = document.getElementById(`${fieldName}-error`);
+            if (errorElement) {
+                errorElement.querySelector('span:last-child').textContent = message;
+                errorElement.classList.remove('hidden');
+            }
+        }
+
+        function clearFieldError(fieldName) {
+            const errorElement = document.getElementById(`${fieldName}-error`);
+            if (errorElement) {
+                errorElement.classList.add('hidden');
+            }
+        }
+
+        function isValidPhone(phone) {
+            // Basic phone validation - accepts various international formats
+            const phoneRegex = /^[\+]?[\d\s\-\(\)\.]{7,}$/;
+            return phoneRegex.test(phone);
+        }
+
+        function isValidUrl(url) {
+            try {
+                new URL(url);
+                return true;
+            } catch {
+                return false;
+            }
+        }
+
+        function saveProfile() {
+            if (!currentUser) return;
+
+            // Validate all fields
+            const fieldsToValidate = ['edit-name', 'edit-phone', 'edit-address', 'edit-website'];
+            let isValid = true;
+
+            fieldsToValidate.forEach(inputId => {
+                if (!validateField(inputId)) {
+                    isValid = false;
+                }
+            });
+
+            if (!isValid) {
+                showAlert('error', 'Please correct the errors before saving');
+                return;
+            }
+
+            // Get updated values
+            const updatedData = {
+                name: document.getElementById('edit-name').value.trim() || currentUser.name,
+                phone: document.getElementById('edit-phone').value.trim() || null,
+                address: document.getElementById('edit-address').value.trim() || null,
+                website: document.getElementById('edit-website').value.trim() || null
+            };
+
+            // Update current user
+            Object.assign(currentUser, updatedData);
+
+            // Save to localStorage
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const userIndex = users.findIndex(user => user.id === currentUser.id);
+            if (userIndex !== -1) {
+                users[userIndex] = currentUser;
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+            // Update navigation display
+            document.getElementById('user-name').textContent = currentUser.name;
+            document.getElementById('mobile-user-name').textContent = currentUser.name;
+
+            // Exit edit mode
+            isEditingProfile = false;
+            
+            // Update UI
+            document.getElementById('edit-profile-btn').classList.remove('hidden');
+            document.getElementById('cancel-profile-btn').classList.add('hidden');
+            document.getElementById('save-profile-btn').classList.add('hidden');
+
+            // Remove editing class
+            document.getElementById('account-info-section').classList.remove('editing');
+            document.getElementById('contact-info-section').classList.remove('editing');
+
+            // Switch back to display mode and update values
+            switchToDisplayMode('name', currentUser.name);
+            switchToDisplayMode('phone', currentUser.phone || 'Not provided');
+            switchToDisplayMode('address', currentUser.address || 'Not provided');
+            switchToDisplayMode('website', currentUser.website || 'Not provided');
+
+            showAlert('success', 'Profile updated successfully!');
+        }
+
+        function switchToDisplayMode(fieldName, value) {
+            const displayElement = document.getElementById(`display-${fieldName}`);
+            const inputElement = document.getElementById(`edit-${fieldName}`);
+            const textElement = document.getElementById(`profile-${fieldName}-text`);
+            
+            if (displayElement && inputElement && textElement) {
+                inputElement.classList.add('hidden');
+                displayElement.classList.remove('hidden');
+                textElement.textContent = value || 'Not provided';
+                clearFieldError(fieldName);
+            }
+        }
+
+        // Password Change Functions
+        function showPasswordSection() {
+            document.getElementById('password-section').classList.remove('hidden');
+            document.getElementById('current-password').focus();
+        }
+
+        function cancelPasswordChange() {
+            document.getElementById('password-section').classList.add('hidden');
+            document.getElementById('password-change-form').reset();
+            clearPasswordErrors();
+            document.getElementById('strength-fill').className = 'strength-fill';
+            document.getElementById('strength-text').textContent = 'Password strength';
+        }
+
+        function checkPasswordStrength() {
+            const password = document.getElementById('new-password').value;
+            const strengthFill = document.getElementById('strength-fill');
+            const strengthText = document.getElementById('strength-text');
+
+            if (password.length === 0) {
+                strengthFill.className = 'strength-fill';
+                strengthText.textContent = 'Password strength';
+                return;
+            }
+
+            let score = 0;
+            if (password.length >= 8) score++;
+            if (/[a-z]/.test(password)) score++;
+            if (/[A-Z]/.test(password)) score++;
+            if (/[0-9]/.test(password)) score++;
+            if (/[^A-Za-z0-9]/.test(password)) score++;
+
+            if (score < 3) {
+                strengthFill.className = 'strength-fill strength-weak';
+                strengthText.textContent = 'Weak password';
+            } else if (score < 5) {
+                strengthFill.className = 'strength-fill strength-medium';
+                strengthText.textContent = 'Medium password';
+            } else {
+                strengthFill.className = 'strength-fill strength-strong';
+                strengthText.textContent = 'Strong password';
+            }
+        }
+
+        function changePassword() {
+            const currentPassword = document.getElementById('current-password').value;
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            clearPasswordErrors();
+
+            let isValid = true;
+
+            // Validate current password
+            if (!currentPassword) {
+                showPasswordError('current-password', 'Current password is required');
+                isValid = false;
+            } else if (currentUser.password !== currentPassword && currentUser.provider === 'email') {
+                showPasswordError('current-password', 'Current password is incorrect');
+                isValid = false;
+            }
+
+            // Validate new password
+            if (!newPassword) {
+                showPasswordError('new-password', 'New password is required');
+                isValid = false;
+            } else if (newPassword.length < 8) {
+                showPasswordError('new-password', 'Password must be at least 8 characters');
+                isValid = false;
+            }
+
+            // Validate confirm password
+            if (!confirmPassword) {
+                showPasswordError('confirm-password', 'Please confirm your new password');
+                isValid = false;
+            } else if (newPassword !== confirmPassword) {
+                showPasswordError('confirm-password', 'Passwords do not match');
+                isValid = false;
+            }
+
+            if (!isValid) return;
+
+            // For OAuth users, we can't change password through this interface
+            if (currentUser.provider !== 'email') {
+                showAlert('info', 'Please change your password through your OAuth provider (Google, Microsoft, etc.)');
+                return;
+            }
+
+            // Update password
+            currentUser.password = newPassword;
+
+            // Save to localStorage
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const userIndex = users.findIndex(user => user.id === currentUser.id);
+            if (userIndex !== -1) {
+                users[userIndex] = currentUser;
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+            // Clear form and hide section
+            cancelPasswordChange();
+            showAlert('success', 'Password changed successfully!');
+        }
+
+        function showPasswordError(fieldName, message) {
+            const errorElement = document.getElementById(`${fieldName}-error`);
+            if (errorElement) {
+                errorElement.querySelector('span:last-child').textContent = message;
+                errorElement.classList.remove('hidden');
+            }
+        }
+
+        function clearPasswordErrors() {
+            const errorFields = ['current-password', 'new-password', 'confirm-password'];
+            errorFields.forEach(field => {
+                const errorElement = document.getElementById(`${field}-error`);
+                if (errorElement) {
+                    errorElement.classList.add('hidden');
+                }
+            });
+        }
+
+        // OAuth Authentication
+        function handleOAuthLogin(provider) {
+            // Show loading state
+            showAlert('info', `Connecting to ${provider}...`);
+
+            // Simulate OAuth flow
+            setTimeout(() => {
+                const mockUserData = {
+                    google: {
+                        name: 'John Smith',
+                        email: 'john.smith@gmail.com',
+                        provider: 'Google'
+                    },
+                    microsoft: {
+                        name: 'Sarah Johnson',
+                        email: 'sarah.johnson@outlook.com', 
+                        provider: 'Microsoft'
+                    },
+                    yahoo: {
+                        name: 'Mike Wilson',
+                        email: 'mike.wilson@yahoo.com',
+                        provider: 'Yahoo'
+                    }
+                };
+
+                const userData = mockUserData[provider];
+                
+                // Get account type for registration
+                const accountType = document.getElementById('account-type')?.value;
+                
+                if (currentPage === 'register' && !accountType) {
+                    showAlert('error', 'Please select an account type first');
+                    return;
+                }
+
+                // Create user object
+                const newUser = {
+                    id: Date.now(),
+                    name: userData.name,
+                    email: userData.email,
+                    provider: userData.provider,
+                    accountType: accountType || 'buyer', // Default to buyer for login
+                    verified: true, // OAuth accounts are pre-verified
+                    createdAt: new Date().toISOString()
+                };
+
+                // Check if user already exists for login
+                if (currentPage === 'login') {
+                    const existingUsers = JSON.parse(localStorage.getItem('users') || '[]');
+                    const existingUser = existingUsers.find(user => 
+                        user.email === userData.email && user.provider === userData.provider
+                    );
+                    
+                    if (existingUser) {
+                        // Login existing user
+                        currentUser = existingUser;
+                        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                        showAlert('success', `Welcome back, ${currentUser.name}!`);
+                        
+                        if (currentUser.accountType === 'seller') {
+                            showPage('dashboard');
+                            loadSellerProducts();
+                        } else {
+                            showPage('home');
+                        }
+                        updateNavigation();
+                        return;
+                    } else {
+                        showAlert('error', 'No account found. Please register first.');
+                        showPage('register');
+                        return;
+                    }
+                }
+
+                // Register new user
+                const existingUsers = JSON.parse(localStorage.getItem('users') || '[]');
+                const existingUser = existingUsers.find(user => 
+                    user.email === userData.email
+                );
+
+                if (existingUser) {
+                    showAlert('error', 'An account with this email already exists');
+                    return;
+                }
+
+                // Save new user
+                existingUsers.push(newUser);
+                localStorage.setItem('users', JSON.stringify(existingUsers));
+
+                // Login the new user
+                currentUser = newUser;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+                showAlert('success', `Account created successfully! Welcome, ${currentUser.name}!`);
+                
+                // Redirect based on account type
+                if (currentUser.accountType === 'seller') {
+                    showPage('dashboard');
+                } else {
+                    showPage('home');
+                }
+
+                updateNavigation();
+
+            }, 1500); // Simulate OAuth processing time
+        }
+
+        // AI Search Functions
+        function openSearch() {
+            document.getElementById('search-overlay').classList.add('show');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => {
+                document.getElementById('ai-search-input').focus();
+            }, 300);
+        }
+
+        function closeSearch() {
+            document.getElementById('search-overlay').classList.remove('show');
+            document.body.style.overflow = 'auto';
+            document.getElementById('search-results').classList.add('hidden');
+            document.getElementById('ai-search-input').value = '';
+        }
+
+        function handleSearchKeyPress(event) {
+            if (event.key === 'Enter') {
+                performAISearch();
+            }
+        }
+
+        function searchSuggestion(query) {
+            document.getElementById('ai-search-input').value = query;
+            performAISearch();
+        }
+
+        function performAISearch() {
+            const query = document.getElementById('ai-search-input').value.trim();
+            if (!query) return;
+
+            const resultsContainer = document.getElementById('results-container');
+            const searchResults = document.getElementById('search-results');
+            const loadingSpinner = document.getElementById('loading-spinner');
+            const resultsText = document.getElementById('results-text');
+
+            searchResults.classList.remove('hidden');
+            loadingSpinner.style.display = 'block';
+            resultsText.textContent = 'Searching...';
+            resultsContainer.innerHTML = '';
+
+            setTimeout(() => {
+                const results = performIntelligentSearch(query);
+                displaySearchResults(results, query);
+                
+                loadingSpinner.style.display = 'none';
+                resultsText.textContent = `Found ${results.length} results for "${query}"`;
+            }, 1500);
+        }
+
+        function performIntelligentSearch(query) {
+            const searchTerms = query.toLowerCase();
+            
+            return products.filter(product => {
+                let score = 0;
+                
+                if (product.name.toLowerCase().includes(searchTerms)) score += 10;
+                if (searchTerms.includes(product.breed)) score += 8;
+                if (searchTerms.includes(product.gender) || 
+                    (searchTerms.includes('ram') && product.gender === 'male') ||
+                    (searchTerms.includes('ewe') && product.gender === 'female')) {
+                    score += 6;
+                }
+                
+                if (searchTerms.includes('under') || searchTerms.includes('below') || searchTerms.includes('less')) {
+                    const priceMatch = searchTerms.match(/(\d+)/);
+                    if (priceMatch && product.price <= parseInt(priceMatch[1])) {
+                        score += 5;
+                    }
+                }
+                
+                if (searchTerms.includes('over') || searchTerms.includes('above') || searchTerms.includes('more')) {
+                    const priceMatch = searchTerms.match(/(\d+)/);
+                    if (priceMatch && product.price >= parseInt(priceMatch[1])) {
+                        score += 5;
+                    }
+                }
+                
+                if (searchTerms.includes('young') && product.age < 12) score += 4;
+                if (searchTerms.includes('old') && product.age > 24) score += 4;
+                if (searchTerms.includes('lamb') && product.age < 12) score += 6;
+                
+                if (searchTerms.includes('breeding') && (product.description.toLowerCase().includes('breeding') || product.age >= 12)) {
+                    score += 5;
+                }
+                if (searchTerms.includes('meat') && product.description.toLowerCase().includes('meat')) {
+                    score += 5;
+                }
+                if (searchTerms.includes('wool') && (product.breed === 'merino' || product.description.toLowerCase().includes('wool'))) {
+                    score += 5;
+                }
+                
+                if (searchTerms.includes('healthy') || searchTerms.includes('excellent')) {
+                    if (product.health === 'excellent') score += 4;
+                }
+                
+                // Location matching
+                if (product.location && product.location.toLowerCase().includes(searchTerms)) {
+                    score += 5;
+                }
+                
+                if (product.description.toLowerCase().includes(searchTerms)) score += 3;
+                
+                if (searchTerms.includes('all') || searchTerms.includes('any') || searchTerms.includes('show me')) {
+                    score += 1;
+                }
+                
+                return score > 0;
+            }).sort((a, b) => {
+                return b.score - a.score || a.price - b.price;
+            });
+        }
+
+        function displaySearchResults(results, query) {
+            const resultsContainer = document.getElementById('results-container');
+            
+            if (results.length === 0) {
+                resultsContainer.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: rgba(255, 255, 255, 0.7);">
+                        <span class="material-icons" style="font-size: 48px; margin-bottom: 16px;">search_off</span>
+                        <h3 style="color: white; margin-bottom: 8px;">No results found</h3>
+                        <p>Try adjusting your search or browse our suggestions above</p>
+                    </div>
+                `;
+                return;
+            }
+
+            resultsContainer.innerHTML = '';
+            results.forEach(product => {
+                const resultCard = document.createElement('div');
+                resultCard.className = 'search-result-card';
+                resultCard.onclick = () => {
+                    closeSearch();
+                    showContactModal(product);
+                };
+
+                resultCard.innerHTML = `
+                    <div class="result-header">
+                        <div class="result-title">${product.name}</div>
+                        <div class="result-price">$${product.price}</div>
+                    </div>
+                    <div class="result-details">
+                        <span><span class="material-icons" style="font-size: 16px; vertical-align: middle;">cake</span> ${product.age} months</span>
+                        <span><span class="material-icons" style="font-size: 16px; vertical-align: middle;">pets</span> ${product.breed}</span>
+                        <span><span class="material-icons" style="font-size: 16px; vertical-align: middle;">${product.gender === 'male' ? 'male' : 'female'}</span> ${product.gender}</span>
+                        <span><span class="material-icons" style="font-size: 16px; vertical-align: middle;">health_and_safety</span> ${product.health}</span>
+                        ${product.location ? `<span><span class="material-icons" style="font-size: 16px; vertical-align: middle;">location_on</span> ${product.location}</span>` : ''}
+                    </div>
+                    <div class="result-description">${product.description}</div>
+                    <div style="margin-top: 12px; font-size: 14px; color: rgba(255, 255, 255, 0.6);">
+                        <span class="material-icons" style="font-size: 14px; vertical-align: middle;">store</span> 
+                        ${product.sellerName}
+                    </div>
+                `;
+
+                resultsContainer.appendChild(resultCard);
+            });
+        }
+
+        // Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.add('hidden');
+            });
+
+            document.getElementById(`page-${pageId}`).classList.remove('hidden');
+            currentPage = pageId;
+
+            updateNavigation();
+            document.getElementById('mobile-nav').classList.remove('show');
+        }
+
+        function toggleMobileNav() {
+            document.getElementById('mobile-nav').classList.toggle('show');
+        }
+
+        function updateNavigation() {
+            const authButtons = document.getElementById('auth-buttons');
+            const userMenu = document.getElementById('user-menu');
+            const mobileAuthButtons = document.getElementById('mobile-auth-buttons');
+            const mobileUserMenu = document.getElementById('mobile-user-menu');
+
+            if (currentUser) {
+                authButtons.classList.add('hidden');
+                userMenu.classList.remove('hidden');
+                mobileAuthButtons.classList.add('hidden');
+                mobileUserMenu.classList.remove('hidden');
+
+                document.getElementById('user-name').textContent = currentUser.name;
+                document.getElementById('mobile-user-name').textContent = currentUser.name;
+            } else {
+                authButtons.classList.remove('hidden');
+                userMenu.classList.add('hidden');
+                mobileAuthButtons.classList.remove('hidden');
+                mobileUserMenu.classList.add('hidden');
+            }
+        }
+
+        function scrollToProducts() {
+            document.getElementById('products-section').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        // Authentication
+        function handleRegister(e) {
+            e.preventDefault();
+
+            const formData = {
+                accountType: document.getElementById('account-type').value,
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value
+            };
+
+            if (!formData.accountType) {
+                showAlert('error', 'Please select an account type');
+                return;
+            }
+
+            if (formData.password.length < 6) {
+                showAlert('error', 'Password must be at least 6 characters');
+                return;
+            }
+
+            const existingUsers = JSON.parse(localStorage.getItem('users') || '[]');
+            if (existingUsers.find(user => user.email === formData.email)) {
+                showAlert('error', 'Email already registered');
+                return;
+            }
+
+            const newUser = {
+                id: Date.now(),
+                name: formData.email.split('@')[0], // Use email prefix as name
+                email: formData.email,
+                password: formData.password,
+                accountType: formData.accountType,
+                provider: 'email',
+                verified: false,
+                createdAt: new Date().toISOString()
+            };
+
+            existingUsers.push(newUser);
+            localStorage.setItem('users', JSON.stringify(existingUsers));
+
+            document.getElementById('verification-email').textContent = formData.email;
+            localStorage.setItem('pendingVerification', JSON.stringify(newUser));
+            showPage('verify');
+        }
+
+        function simulateEmailVerification() {
+            const pendingUser = JSON.parse(localStorage.getItem('pendingVerification'));
+            if (pendingUser) {
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                const userIndex = users.findIndex(user => user.id === pendingUser.id);
+                if (userIndex !== -1) {
+                    users[userIndex].verified = true;
+                    localStorage.setItem('users', JSON.stringify(users));
+                }
+
+                currentUser = users[userIndex];
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                localStorage.removeItem('pendingVerification');
+
+                showAlert('success', 'Email verified successfully! Welcome to SheepMarket.');
+                
+                if (currentUser.accountType === 'seller') {
+                    showPage('dashboard');
+                } else {
+                    showPage('home');
+                }
+
+                updateNavigation();
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password && u.provider === 'email');
+
+            if (!user) {
+                showAlert('error', 'Invalid email or password');
+                return;
+            }
+
+            if (!user.verified) {
+                showAlert('error', 'Please verify your email first');
+                return;
+            }
+
+            currentUser = user;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+            showAlert('success', 'Login successful!');
+            
+            if (currentUser.accountType === 'seller') {
+                showPage('dashboard');
+                loadSellerProducts();
+            } else {
+                showPage('home');
+            }
+
+            updateNavigation();
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            showPage('home');
+            updateNavigation();
+            showAlert('success', 'Logged out successfully');
+        }
+
+        function checkAuthState() {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateNavigation();
+                if (currentUser.accountType === 'seller') {
+                    loadSellerProducts();
+                }
+            }
+        }
+
+        // Dashboard
+        function showDashboardSection(sectionId) {
+            document.querySelectorAll('.sidebar-nav a').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            document.querySelectorAll('.dashboard-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            document.getElementById(`dashboard-${sectionId}`).classList.remove('hidden');
+
+            if (sectionId === 'products') {
+                loadSellerProducts();
+            } else if (sectionId === 'overview') {
+                updateOverviewStats();
+            } else if (sectionId === 'profile') {
+                loadProfile();
+            }
+        }
+
+        function updateOverviewStats() {
+            const userProducts = products.filter(p => p.sellerId === currentUser.id);
+            document.getElementById('total-products').textContent = userProducts.length;
+        }
+
+        function loadProfile() {
+            if (currentUser) {
+                // Update display values
+                document.getElementById('profile-name-text').textContent = currentUser.name || 'Not provided';
+                document.getElementById('profile-email-text').textContent = currentUser.email;
+                document.getElementById('profile-phone-text').textContent = currentUser.phone || 'Not provided';
+                document.getElementById('profile-address-text').textContent = currentUser.address || 'Not provided';
+                document.getElementById('profile-website-text').textContent = currentUser.website || 'Not provided';
+                document.getElementById('profile-type-text').textContent = currentUser.accountType;
+
+                // Reset editing state
+                if (isEditingProfile) {
+                    cancelProfileEdit();
+                }
+            }
+        }
+
+        // Products
+        function loadSampleProducts() {
+            const savedProducts = localStorage.getItem('products');
+            if (savedProducts) {
+                products = JSON.parse(savedProducts);
+            } else {
+                products = [
+                    {
+                        id: 1,
+                        name: "Premium Merino Ewe",
+                        price: 450,
+                        age: 24,
+                        breed: "merino",
+                        gender: "female",
+                        location: "Texas, USA",
+                        description: "Excellent breeding ewe with outstanding wool quality. Healthy and well-maintained.",
+                        health: "excellent",
+                        sellerId: 0,
+                        sellerName: "Green Valley Farm",
+                        createdAt: "2024-01-15"
+                    },
+                    {
+                        id: 2,
+                        name: "Suffolk Ram",
+                        price: 680,
+                        age: 18,
+                        breed: "suffolk",
+                        gender: "male",
+                        location: "Montana, USA",
+                        description: "Strong breeding ram with excellent genetics. Perfect for improving flock quality.",
+                        health: "excellent",
+                        sellerId: 0,
+                        sellerName: "Highland Sheep Co.",
+                        createdAt: "2024-01-10"
+                    },
+                    {
+                        id: 3,
+                        name: "Dorset Lamb",
+                        price: 180,
+                        age: 6,
+                        breed: "dorset",
+                        gender: "female",
+                        location: "Yorkshire, UK",
+                        description: "Young healthy lamb, great for breeding or meat production.",
+                        health: "excellent",
+                        sellerId: 0,
+                        sellerName: "Meadow Farm",
+                        createdAt: "2024-01-12"
+                    },
+                    {
+                        id: 4,
+                        name: "Romney Breeding Ewe",
+                        price: 320,
+                        age: 30,
+                        breed: "romney",
+                        gender: "female",
+                        location: "Canterbury, New Zealand",
+                        description: "Mature ewe with proven breeding record. Excellent for wool and meat production.",
+                        health: "good",
+                        sellerId: 0,
+                        sellerName: "Countryside Ranch",
+                        createdAt: "2024-01-08"
+                    },
+                    {
+                        id: 5,
+                        name: "Hampshire Young Ram",
+                        price: 520,
+                        age: 14,
+                        breed: "hampshire",
+                        gender: "male",
+                        location: "Victoria, Australia",
+                        description: "Young ram with excellent conformation. Ideal for meat production breeding programs.",
+                        health: "excellent",
+                        sellerId: 0,
+                        sellerName: "Hillside Pastures",
+                        createdAt: "2024-01-05"
+                    }
+                ];
+                localStorage.setItem('products', JSON.stringify(products));
+            }
+
+            displayProducts();
+        }
+
+        function displayProducts() {
+            const productGrid = document.getElementById('product-grid');
+            productGrid.innerHTML = '';
+
+            products.forEach(product => {
+                const productCard = createProductCard(product);
+                productGrid.appendChild(productCard);
+            });
+        }
+
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.onclick = () => showContactModal(product);
+
+            card.innerHTML = `
+                <div class="product-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c38a53e2-75cb-420e-90f5-2f5581c968d6.png" 
+                         alt="Beautiful ${product.breed} sheep, ${product.gender}, ${product.age} months old, showing healthy coat and strong build in pastoral farm setting" 
+                         style="width: 100%; height: 100%; object-fit: cover; border-radius: 0;">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">${product.name}</h3>
+                    <div class="product-price">$${product.price}</div>
+                    <p class="product-description">${product.description}</p>
+                    <div style="display: flex; gap: 16px; margin: 16px 0; font-size: 14px; color: #6b7280;">
+                        <span><span class="material-icons" style="font-size: 16px; vertical-align: middle;">cake</span> ${product.age} months</span>
+                        <span><span class="material-icons" style="font-size: 16px; vertical-align: middle;">pets</span> ${product.breed}</span>
+                        <span><span class="material-icons" style="font-size: 16px; vertical-align: middle;">${product.gender === 'male' ? 'male' : 'female'}</span> ${product.gender}</span>
+                    </div>
+                    <div class="product-seller">
+                        <span class="material-icons" style="font-size: 16px; vertical-align: middle;">store</span> 
+                        ${product.sellerName}
+                    </div>
+                    ${product.location ? `
+                    <div class="product-location">
+                        <span class="material-icons" style="font-size: 16px; vertical-align: middle;">location_on</span> 
+                        ${product.location}
+                    </div>
+                    ` : ''}
+                </div>
+            `;
+
+            return card;
+        }
+
+        function handleAddProduct(e) {
+            e.preventDefault();
+
+            if (!currentUser || currentUser.accountType !== 'seller') {
+                showAlert('error', 'Only sellers can add products');
+                return;
+            }
+
+            const productData = {
+                id: Date.now(),
+                name: document.getElementById('product-name').value,
+                price: parseFloat(document.getElementById('product-price').value),
+                age: parseInt(document.getElementById('product-age').value),
+                breed: document.getElementById('product-breed').value,
+                gender: document.getElementById('product-gender').value,
+                location: document.getElementById('product-location').value,
+                description: document.getElementById('product-description').value,
+                health: document.getElementById('product-health').value,
+                sellerId: currentUser.id,
+                sellerName: currentUser.name,
+                createdAt: new Date().toISOString()
+            };
+
+            products.push(productData);
+            localStorage.setItem('products', JSON.stringify(products));
+
+            document.getElementById('add-product-form').reset();
+
+            showAlert('success', 'Product added successfully!');
+            
+            displayProducts();
+            loadSellerProducts();
+            updateOverviewStats();
+        }
+
+        function loadSellerProducts() {
+            if (!currentUser || currentUser.accountType !== 'seller') return;
+
+            const sellerProducts = products.filter(p => p.sellerId === currentUser.id);
+            const sellerGrid = document.getElementById('seller-products');
+            sellerGrid.innerHTML = '';
+
+            if (sellerProducts.length === 0) {
+                sellerGrid.innerHTML = '<p style="color: #6b7280; text-align: center; grid-column: 1/-1;">No products yet. Start by adding your first product!</p>';
+                return;
+            }
+
+            sellerProducts.forEach(product => {
+                const productCard = createProductCard(product);
+                sellerGrid.appendChild(productCard);
+            });
+        }
+
+        // Contact Modal
+        function showContactModal(product) {
+            selectedProduct = product;
+            const modal = document.getElementById('contact-modal');
+            const authRequired = document.getElementById('contact-auth-required');
+            const formContainer = document.getElementById('contact-form-container');
+
+            if (!currentUser || currentUser.accountType !== 'buyer') {
+                authRequired.classList.remove('hidden');
+                formContainer.classList.add('hidden');
+            } else {
+                authRequired.classList.add('hidden');
+                formContainer.classList.remove('hidden');
+                
+                document.getElementById('contact-message').value = 
+                    `Hi, I'm interested in your ${product.name}. Could you provide more details?`;
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeContactModal() {
+            document.getElementById('contact-modal').classList.add('hidden');
+            selectedProduct = null;
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+
+            if (!currentUser || !selectedProduct) return;
+
+            const message = document.getElementById('contact-message').value;
+            
+            showAlert('success', 'Message sent successfully! The seller will contact you soon.');
+            closeContactModal();
+            
+            document.getElementById('contact-form').reset();
+        }
+
+        // Utility Functions
+        function showAlert(type, message) {
+            const existingAlert = document.querySelector('.alert');
+            if (existingAlert) {
+                existingAlert.remove();
+            }
+
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.innerHTML = `
+                <span class="material-icons">${type === 'success' ? 'check_circle' : type === 'error' ? 'error' : type === 'info' ? 'info' : 'warning'}</span>
+                ${message}
+            `;
+
+            const currentPageElement = document.querySelector('.page:not(.hidden)');
+            currentPageElement.insertBefore(alert, currentPageElement.firstChild);
+
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        }
+
+        // Close modals when clicking outside
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                closeContactModal();
+            }
+            if (e.target.classList.contains('search-overlay')) {
+                closeSearch();
+            }
+        });
+
+        // Escape key to close overlays
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (document.getElementById('search-overlay').classList.contains('show')) {
+                    closeSearch();
+                }
+                if (!document.getElementById('contact-modal').classList.contains('hidden')) {
+                    closeContactModal();
+                }
+                if (isEditingProfile) {
+                    cancelProfileEdit();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+
